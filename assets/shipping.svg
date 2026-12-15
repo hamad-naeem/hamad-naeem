@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -16 880 100" fill="none" role="img" aria-label="A wooden crate stenciled RSI Screener rolls on pac-dot wheels, pauses at the PROD line for final checks, crosses it and parks. Its lid pops open and glowing dots rise out. Shipped: live at rsiscreener.me.">
+<style>
+.haul{animation:haul 16s infinite}
+@keyframes haul{
+  0%{transform:translateX(-140px);animation-timing-function:linear;opacity:1}
+  52%{transform:translateX(540px);animation-timing-function:cubic-bezier(.33,1,.68,1)}
+  62%{transform:translateX(584px)}
+  72%{transform:translateX(584px);animation-timing-function:cubic-bezier(.4,0,.6,1)}
+  80%{transform:translateX(704px)}
+  96%{transform:translateX(704px);opacity:1}
+  99%{transform:translateX(704px);opacity:0}
+  100%{transform:translateX(-140px);opacity:0}
+}
+.wheel{animation:spin 16s infinite}
+@keyframes spin{
+  0%{transform:rotate(0deg);animation-timing-function:linear}
+  52%{transform:rotate(5998deg);animation-timing-function:cubic-bezier(.33,1,.68,1)}
+  62%{transform:rotate(6386deg)}
+  72%{transform:rotate(6386deg);animation-timing-function:cubic-bezier(.4,0,.6,1)}
+  80%{transform:rotate(7445deg)}
+  100%{transform:rotate(7445deg)}
+}
+.jolt{animation:jolt 16s infinite}
+@keyframes jolt{
+  0%,4%,12%,20%,28%,36%,44%,52%{transform:translateY(0)}
+  8%,16%,24%,32%,40%,48%{transform:translateY(-1.2px)}
+  62%{transform:translateY(0)}
+  64%{transform:translateY(1px)}
+  66%,100%{transform:translateY(0)}
+}
+.checks{animation:checks 16s steps(1) infinite;opacity:0}
+@keyframes checks{0%,63%{opacity:0}65%{opacity:1}67%{opacity:0}69%{opacity:1}72%{opacity:0}}
+.live{animation:live 16s infinite;opacity:0}
+@keyframes live{0%,80%{opacity:0}84%,96%{opacity:1}99%,100%{opacity:0}}
+.livedot{animation:livedot 16s infinite;opacity:0}
+@keyframes livedot{0%,80%{opacity:0}84%{opacity:1}88%{opacity:.35}92%,96%{opacity:1}99%,100%{opacity:0}}
+.lid{animation:lid 16s infinite;transform-origin:97px 18px}
+@keyframes lid{
+  0%,81%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.2,.9,.3,1.25)}
+  84.5%,99%{transform:rotate(17deg)}
+  100%{transform:rotate(0deg)}
+}
+.spill{animation:spill 16s infinite;opacity:0}
+@keyframes spill{0%,82%{opacity:0}86%,95%{opacity:1}99%,100%{opacity:0}}
+.mote{opacity:0;transform-box:fill-box;transform-origin:center}
+.m0{animation:m0 16s infinite}.m1{animation:m1 16s infinite}.m2{animation:m2 16s infinite}
+@keyframes m0{0%,83%{opacity:0;transform:translateY(0)}85%{opacity:1}90%{opacity:.9}93%,100%{opacity:0;transform:translateY(-26px) scale(.3)}}
+@keyframes m1{0%,85%{opacity:0;transform:translateY(0)}87%{opacity:1}92%{opacity:.9}95%,100%{opacity:0;transform:translateY(-30px) scale(.3)}}
+@keyframes m2{0%,87%{opacity:0;transform:translateY(0)}89%{opacity:1}94%{opacity:.9}97%,100%{opacity:0;transform:translateY(-24px) scale(.3)}}
+.dust{animation:dust 16s infinite}
+@keyframes dust{0%,50%{opacity:1}56%,72%{opacity:0}74%,78%{opacity:1}81%,100%{opacity:0}}
+.puff{animation:puff .9s linear infinite;opacity:0}
+@keyframes puff{0%{opacity:0;transform:translateX(0)}20%{opacity:.7}100%{opacity:0;transform:translateX(-14px) translateY(-2px)}}
+@media (prefers-color-scheme: light){
+  .ground{stroke:#ddd3ca}.prodline{stroke:#cdb9aa}.prodtxt{fill:#b4532f}.live{fill:#b4532f}.livedot{fill:#c15f3c}
+  .glow{filter:none}.rim{stroke:#c15f3c}.hub{fill:#c15f3c}.shadow{opacity:.10}.puff{fill:#c9b6a8}
+  .mote{fill:#c15f3c}.spillg{fill:url(#spillLight)}
+}
+</style>
+
+<defs>
+  <filter id="glowS" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="2.2" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <radialGradient id="spill" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ff7a3d" stop-opacity=".24"/>
+    <stop offset="55%" stop-color="#ff7a3d" stop-opacity=".08"/>
+    <stop offset="100%" stop-color="#ff7a3d" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="spillLight" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#c15f3c" stop-opacity=".08"/>
+    <stop offset="55%" stop-color="#c15f3c" stop-opacity=".03"/>
+    <stop offset="100%" stop-color="#c15f3c" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- ground -->
+<line class="ground" x1="44" y1="64" x2="836" y2="64" stroke="#241c17" stroke-dasharray="2 7"/>
+
+<!-- PROD line -->
+<line class="prodline" x1="680" y1="20" x2="680" y2="64" stroke="#5a4436" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text class="prodtxt glow" x="680" y="14" filter="url(#glowS)" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10" letter-spacing="2" fill="#e0855c">PROD</text>
+
+<!-- blinks while the crate holds at the line -->
+<text class="checks" x="566" y="39" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="9" letter-spacing="2" fill="#8a6a55">FINAL CHECKS</text>
+
+<!-- comes on once the crate is past the line -->
+<g class="glow" filter="url(#glowS)">
+  <circle class="livedot" cx="806" cy="11" r="2.5" fill="#ff9a5c"/>
+  <text class="live" x="814" y="14" font-family="Consolas, Menlo, monospace" font-size="10" letter-spacing="2" fill="#e0855c">LIVE</text>
+</g>
+
+<g class="haul">
+  <!-- contact shadow -->
+  <ellipse class="shadow" cx="48" cy="64.5" rx="47" ry="2.4" fill="#000" opacity=".5"/>
+  <!-- road dust behind the back wheel while it rolls -->
+  <g class="dust">
+    <circle class="puff" cx="14" cy="61" r="1.3" fill="#7a6250"/>
+    <circle class="puff" cx="12" cy="59" r="1" fill="#7a6250" style="animation-delay:.3s"/>
+    <circle class="puff" cx="15" cy="62" r=".9" fill="#7a6250" style="animation-delay:.6s"/>
+  </g>
+  <g class="jolt">
+    <!-- light from inside, once the lid is up -->
+    <ellipse class="spill spillg" cx="46" cy="21" rx="52" ry="32" fill="url(#spill)"/>
+    <g class="glow" filter="url(#glowS)">
+      <circle class="mote m0" cx="30" cy="20" r="2.6" fill="#ffa06b"/>
+      <circle class="mote m1" cx="46" cy="20" r="3.2" fill="#ffa06b"/>
+      <circle class="mote m2" cx="60" cy="21" r="2.2" fill="#ffa06b"/>
+    </g>
+    <!-- chassis -->
+    <rect x="12" y="51" width="72" height="3" rx="1" fill="#1a110c" stroke="#33261d" stroke-width=".8"/>
+    <!-- three boards -->
+    <rect x="1" y="23" width="94" height="29" rx="1.5" fill="#2a1a12" stroke="#4a3426"/>
+    <line x1="1.5" y1="32.5" x2="94.5" y2="32.5" stroke="#170e0a" stroke-width="1.2"/>
+    <line x1="1.5" y1="42.5" x2="94.5" y2="42.5" stroke="#170e0a" stroke-width="1.2"/>
+    <line x1="2" y1="33.6" x2="94" y2="33.6" stroke="#382419" stroke-width=".6"/>
+    <line x1="2" y1="43.6" x2="94" y2="43.6" stroke="#382419" stroke-width=".6"/>
+    <!-- iron corners and rivets -->
+    <g stroke="#6e5240" stroke-width="1.6" stroke-linecap="round">
+      <path d="M2.2 30 V24.2 H8"/><path d="M93.8 30 V24.2 H88"/>
+      <path d="M2.2 45 V50.8 H8"/><path d="M93.8 45 V50.8 H88"/>
+    </g>
+    <g fill="#9c7760">
+      <circle cx="5" cy="27.4" r=".85"/><circle cx="91" cy="27.4" r=".85"/>
+      <circle cx="5" cy="47.6" r=".85"/><circle cx="91" cy="47.6" r=".85"/>
+    </g>
+    <!-- stencil on the middle board -->
+    <text class="glow" x="48" y="40.6" filter="url(#glowS)" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="9.5" letter-spacing="1.5" fill="#ffa06b">RSI SCREENER</text>
+    <!-- lid, hinged on the right -->
+    <g class="lid">
+      <rect x="-0.5" y="17.5" width="97" height="6" rx="1.5" fill="#2f1e15" stroke="#4a3426"/>
+      <line x1="1" y1="20.5" x2="95" y2="20.5" stroke="#3b271c" stroke-width=".6"/>
+      <rect x="44" y="17.5" width="8" height="10.5" rx="1" fill="#c15f3c"/>
+      <rect x="46.6" y="23.6" width="2.8" height="2.2" rx=".5" fill="#2a1a12"/>
+    </g>
+  </g>
+  <!-- pac-dot wheels, spin synced to travel (no slip) -->
+  <g transform="translate(24 57.5)">
+    <circle class="wheel rim glow" r="6.5" stroke="#ff9a5c" stroke-width="2.5" stroke-dasharray="5 5.4" filter="url(#glowS)"/>
+    <circle class="hub" r="1.7" fill="#ff9a5c"/>
+  </g>
+  <g transform="translate(72 57.5)">
+    <circle class="wheel rim glow" r="6.5" stroke="#ff9a5c" stroke-width="2.5" stroke-dasharray="5 5.4" filter="url(#glowS)"/>
+    <circle class="hub" r="1.7" fill="#ff9a5c"/>
+  </g>
+</g>
+</svg>
